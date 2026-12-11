@@ -54,7 +54,15 @@ RabbitMQ and MinIO accounts are created from `.env` automatically.
 ### Portainer
 
 Open <https://localhost:1001>, accept the self-signed certificate and create `admin-portainer`
-(password of at least 12 characters). If the setup page has timed out, run `docker restart portainer`.
+(password of at least 12 characters).
+
+If the page asks for a setup token, find it in the logs:
+
+```bash
+docker logs portainer
+```
+
+If the setup page has timed out, run `docker restart portainer`, then check the logs again for the token.
 
 ### MySQL
 
