@@ -107,7 +107,6 @@ services:
   portainer:
     image: portainer/portainer-ce:2.45.5
     container_name: portainer
-    profiles: ["tools"]
     restart: unless-stopped
     ports:
      - "127.0.0.1:1001:9443"
@@ -118,7 +117,6 @@ services:
   adminer:
     image: adminer:5
     container_name: adminer
-    profiles: ["tools"]
     restart: unless-stopped
     ports:
      - "127.0.0.1:1002:8080"
@@ -126,7 +124,6 @@ services:
   redisinsight:
     image: redis/redisinsight:3.10
     container_name: redisinsight
-    profiles: ["tools"]
     restart: unless-stopped
     environment:
       RI_REDIS_HOST: redis   
