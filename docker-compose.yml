@@ -10,7 +10,7 @@ services:
       MYSQL_ROOT_HOST: localhost
       MYSQL_ROOT_PASSWORD: ${PASSWORD}
     ports:
-     - "127.0.0.1:3306:3306"
+     - "3306:3306"
     volumes:
      - mysql_data:/var/lib/mysql
     healthcheck:
@@ -28,7 +28,7 @@ services:
     environment:
       POSTGRES_PASSWORD: ${PASSWORD}
     ports:
-     - "127.0.0.1:5432:5432"
+     - "5432:5432"
     volumes:
      - postgres_data:/var/lib/postgresql
     healthcheck:
@@ -48,7 +48,7 @@ services:
     environment:
       REDISCLI_AUTH: ${PASSWORD}
     ports:
-     - "127.0.0.1:6379:6379"
+     - "6379:6379"
     volumes:
      - redis_data:/data
     healthcheck:
@@ -69,8 +69,8 @@ services:
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
       RABBITMQ_DEFAULT_PASS: ${PASSWORD}
     ports:
-     - "127.0.0.1:5672:5672"
-     - "127.0.0.1:1004:15672"
+     - "5672:5672"
+     - "1004:15672"
     volumes:
      - rabbitmq_data:/var/lib/rabbitmq
     healthcheck:
@@ -91,8 +91,8 @@ services:
       MINIO_ROOT_USER: ${S3_ACCESS_KEY}
       MINIO_ROOT_PASSWORD: ${PASSWORD}
     ports:
-     - "127.0.0.1:9000:9000" 
-     - "127.0.0.1:1005:9001"  
+     - "9000:9000" 
+     - "1005:9001"  
     volumes:
      - minio_data:/data
     healthcheck:
@@ -109,7 +109,7 @@ services:
     container_name: portainer
     restart: unless-stopped
     ports:
-     - "127.0.0.1:1001:9443"
+     - "1001:9443"
     volumes:
      - /var/run/docker.sock:/var/run/docker.sock
      - portainer_data:/data
@@ -119,7 +119,7 @@ services:
     container_name: adminer
     restart: unless-stopped
     ports:
-     - "127.0.0.1:1002:8080"
+     - "1002:8080"
   
   redisinsight:
     image: redis/redisinsight:3.10
@@ -130,7 +130,7 @@ services:
       RI_REDIS_PORT: 6379
       RI_REDIS_PASSWORD: ${PASSWORD}
     ports:
-     - "127.0.0.1:1003:5540"
+     - "1003:5540"
     volumes:
      - redisinsight_data:/data
 
