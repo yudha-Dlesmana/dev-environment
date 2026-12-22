@@ -1,0 +1,7 @@
+:1004 {
+    reverse_proxy rabbitmq:15672
+}
+
+:1005 {
+    reverse_proxy minio:9001
+}

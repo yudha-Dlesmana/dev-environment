@@ -1,4 +1,4 @@
-name: dev-environment
+name: lab
 
 services:
   # Databases
@@ -13,6 +13,7 @@ services:
      - "3306:3306"
     volumes:
      - mysql_data:/var/lib/mysql
+    networks: [lab]
     healthcheck:
       test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\" mysql -uroot -N -e 'SELECT @@skip_networking' | grep -q 0" ]
       interval: 5s
@@ -31,6 +32,7 @@ services:
      - "5432:5432"
     volumes:
      - postgres_data:/var/lib/postgresql
+    networks: [lab]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
       interval: 5s
@@ -51,6 +53,7 @@ services:
      - "6379:6379"
     volumes:
      - redis_data:/data
+    networks: [lab]
     healthcheck:
       test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
       interval: 5s
@@ -70,9 +73,9 @@ services:
       RABBITMQ_DEFAULT_PASS: ${PASSWORD}
     ports:
      - "5672:5672"
-     - "1004:15672"
     volumes:
      - rabbitmq_data:/var/lib/rabbitmq
+    networks: [lab]
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
       interval: 10s
@@ -91,10 +94,10 @@ services:
       MINIO_ROOT_USER: ${S3_ACCESS_KEY}
       MINIO_ROOT_PASSWORD: ${PASSWORD}
     ports:
-     - "9000:9000" 
-     - "1005:9001"  
+     - "9000:9000"  
     volumes:
      - minio_data:/data
+    networks: [lab]
     healthcheck:
       test: ["CMD", "mc", "ready", "local"]
       interval: 10s
@@ -103,54 +106,18 @@ services:
       start_period: 30s
       start_interval: 2s
 
-  # tools
-  portainer:
-    image: portainer/portainer-ce:2.45.5
-    container_name: portainer
-    restart: unless-stopped
-    ports:
-     - "1001:9443"
-    volumes:
-     - /var/run/docker.sock:/var/run/docker.sock
-     - portainer_data:/data
-    
-  adminer:
-    image: adminer:5
-    container_name: adminer
-    restart: unless-stopped
-    ports:
-     - "1002:8080"
-  
-  redisinsight:
-    image: redis/redisinsight:3.10
-    container_name: redisinsight
-    restart: unless-stopped
-    environment:
-      RI_REDIS_HOST: redis   
-      RI_REDIS_PORT: 6379
-      RI_REDIS_PASSWORD: ${PASSWORD}
-    ports:
-     - "1003:5540"
-    volumes:
-     - redisinsight_data:/data
-
-
 volumes:
   mysql_data:
-    name: dev-mysql_data
+    name: lab-mysql_data
   postgres_data:
-    name: dev-postgres_data
+    name: lab-postgres_data
   redis_data:
-    name: dev-redis_data
+    name: lab-redis_data
   rabbitmq_data:
-    name: dev-rabbitmq_data
+    name: lab-rabbitmq_data
   minio_data:
-    name: dev-minio_data
-  portainer_data:
-    name: dev-portainer_data
-  redisinsight_data:
-    name: dev-redisinsight_data
+    name: lab-minio_data
 
 networks:
-  default:
-    name: dev-environment_net
+  lab:
+    name: lab_net
