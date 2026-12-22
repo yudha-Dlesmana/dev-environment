@@ -11,14 +11,14 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - portainer_data:/data
-      
+
   adminer:
     image: adminer:5
     container_name: adminer
     restart: unless-stopped
     ports:
       - "1002:8080"
-    networks: [lab, work]
+    networks: [lab]
   
   redisinsight:
     image: redis/redisinsight:3.10
@@ -28,7 +28,7 @@ services:
       - "1003:5540"
     volumes:
       - redisinsight_data:/data
-    networks: [lab, work]
+    networks: [lab]
 
   proxy:
     image: caddy:2-alpine
@@ -51,7 +51,4 @@ volumes:
 networks:
   lab:
     name: lab_net
-    external: true
-  work:
-    name: work_net
     external: true
