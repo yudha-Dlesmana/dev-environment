@@ -35,8 +35,8 @@ services:
     container_name: tools-proxy
     restart: unless-stopped
     ports:
-      - "1004:1004"
-      - "1005:1005"
+      - "1004:1004" # RabbitMQ Management UI
+      - "1005:1005" # MinIO Console
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
     networks: [lab]
