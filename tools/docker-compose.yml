@@ -50,5 +50,5 @@ volumes:
 
 networks:
   lab:
-    name: lab_net
     external: true
+    name: lab_net
